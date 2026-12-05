@@ -1,4 +1,14 @@
-<img width="128px" src="./Material/icon.png" alt="Logo" align="left"/>
+> **Fork 说明 / About this fork**
+>
+> 这是 [aaronaevum](https://github.com/aaronaevum) 的个人 fork，上游为 [shenruisi/Stay](https://github.com/shenruisi/Stay)，原作者为 shenruisi，在此致谢。本仓库与上游一样以 [MPL-2.0](LICENSE) 许可证发布，LICENSE 与原有版权声明均完整保留。
+>
+> 与上游的区别：应用图标已重新设计（新图标源文件见 `IconSource/`，设计为深蓝底 + 白色定位钉 + 字母 S），并新增了 GitHub Actions 未签名 IPA 构建流程（`.github/workflows/build-ipa.yml`，产物 `Stay.ipa` 需自行签名）。
+>
+> 注意：本仓库是上游的开源版本，**不等于** App Store 上架的 Stay 商业版。
+>
+> *This is aaronaevum's personal fork of [shenruisi/Stay](https://github.com/shenruisi/Stay) (MPL-2.0, credit to the original author). Changes vs upstream: a redesigned app icon (source in `IconSource/`) and a GitHub Actions workflow that builds an unsigned `Stay.ipa`. This open-source code is not the commercial App Store version of Stay.*
+
+<img width="128px" src="./IconSource/icon-1024.png" alt="Logo" align="left"/>
 
 # [Stay](https://apps.apple.com/cn/app/stay-%E7%BD%91%E9%A1%B5%E7%BA%AF%E6%B5%8F%E8%A7%88/id1591620171)
 
