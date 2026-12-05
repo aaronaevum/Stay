@@ -1,0 +1,70 @@
+name: Build unsigned IPA
+
+# Builds an UNSIGNED Stay.ipa from this fork. Aaron signs it himself
+# before installing (same pattern as his other projects).
+#
+# Notes / known risks for this old (2.1.0) project:
+# - Stay.xcworkspace references Pods/Pods.xcodeproj, so `pod install`
+#   must succeed before xcodebuild can use the workspace. The Podfile
+#   pulls InterAppCommunication and SDWebImage (unpinned) from the
+#   CocoaPods Specs repo, so this step needs network access and may
+#   resolve to newer pod versions than upstream originally used.
+# - The project's PRODUCT_NAME is $(TARGET_NAME), so the built app
+#   bundle is "Stay.app" (target/scheme name: Stay).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install CocoaPods (if missing)
+        run: |
+          if ! command -v pod >/dev/null 2>&1; then
+            sudo gem install cocoapods -N
+          fi
+          pod --version
+
+      - name: Install pods
+        run: pod install
+
+      - name: Build Stay (unsigned, iphoneos)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -workspace Stay.xcworkspace \
+            -scheme Stay \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package Stay.ipa
+        run: |
+          APP="build/DerivedData/Build/Products/Release-iphoneos/Stay.app"
+          test -d "$APP"
+          rm -rf Payload Stay.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          /usr/bin/zip -qry Stay.ipa Payload
+          ls -lh Stay.ipa
+          /usr/bin/unzip -l Stay.ipa | head -n 30
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Stay-ipa
+          path: Stay.ipa
+          if-no-files-found: error
