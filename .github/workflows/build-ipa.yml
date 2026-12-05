@@ -1,7 +1,24 @@
 name: Build unsigned IPA
 
-# Builds an UNSIGNED Stay.ipa from this fork. Aaron signs it himself
-# before installing (same pattern as his other projects).
+# Builds a sideload-ready Stay.ipa from this fork. The xcodebuild step
+# itself is unsigned; afterwards the app and its Safari extension are
+# AD-HOC codesigned (identity "-") with the project's own .entitlements
+# files, so the App Group entitlement is actually embedded in the
+# binaries' code signatures. Aaron's signing tool can then read and
+# preserve those entitlements when it re-signs with his certificate —
+# with a plain unsigned build the entitlements are absent, the shared
+# app-group container is unavailable, and the app dies at launch.
+#
+# Rebrand (2026-12-05): this fork uses its own identifiers —
+# app bundle id "com.aaronaevum.stay", extension
+# "com.aaronaevum.stay.Extension", App Group
+# "group.com.aaronaevum.stay" (declared in both .entitlements files
+# and used by the app/extension shared-container code). Whoever signs
+# the IPA must provision that App Group under their own team; the
+# original upstream App Group belongs to the upstream author's team
+# and cannot be provisioned by anyone else.
+# PRODUCT_NAME is still $(TARGET_NAME), so the packaging step below
+# still produces Stay.app -> Stay.ipa unchanged.
 #
 # Notes / known risks for this old (2.1.0) project:
 # - Stay.xcworkspace references Pods/Pods.xcodeproj, so `pod install`
@@ -51,13 +68,35 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
 
-      - name: Package Stay.ipa
+      - name: Package Stay.ipa (ad-hoc sign with entitlements, then zip)
         run: |
+          set -e
           APP="build/DerivedData/Build/Products/Release-iphoneos/Stay.app"
           test -d "$APP"
           rm -rf Payload Stay.ipa
           mkdir -p Payload
           cp -R "$APP" Payload/
+          APP="Payload/Stay.app"
+          APPEX="$APP/PlugIns/Stay Extension.appex"
+          test -d "$APPEX"
+          # Sign any nested frameworks/dylibs first (none expected: the
+          # pods are statically linked, but stay safe if that changes).
+          find "$APP" -type d \( -name "*.framework" -o -name "*.dylib" \) -print0 | while IFS= read -r -d '' item; do
+            codesign --force --sign - --timestamp=none "$item"
+          done
+          # Extension first, then the app, each with its own entitlements.
+          codesign --force --sign - --timestamp=none \
+            --entitlements "Stay Extension/Stay Extension.entitlements" \
+            "$APPEX"
+          codesign --force --sign - --timestamp=none \
+            --entitlements "Stay/Stay.entitlements" \
+            "$APP"
+          # Prove the entitlements (incl. the App Group) are embedded.
+          codesign --verify --verbose=2 "$APP"
+          echo "--- App entitlements ---"
+          codesign -d --entitlements :- "$APP"
+          echo "--- Extension entitlements ---"
+          codesign -d --entitlements :- "$APPEX"
           /usr/bin/zip -qry Stay.ipa Payload
           ls -lh Stay.ipa
           /usr/bin/unzip -l Stay.ipa | head -n 30
