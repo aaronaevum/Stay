@@ -1,5 +1,5 @@
 #use_frameworks!
-source 'https://github.com/CocoaPods/Specs.git'
+source 'https://cdn.cocoapods.org/'
 target 'Stay' do
  pod 'InterAppCommunication'
  pod 'SDWebImage'
