@@ -189,6 +189,9 @@
 //检测评分
 - (void)checkShowTips{
     NSUserDefaults *groupUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:@"group.com.aaronaevum.stay"];
+    if (groupUserDefaults == nil) {
+        groupUserDefaults = [NSUserDefaults standardUserDefaults];
+    }
     if([groupUserDefaults objectForKey:@"tips"] != NULL){
         int count = [[groupUserDefaults objectForKey:@"tips"] intValue];
         if(count == 10) {

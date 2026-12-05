@@ -23,6 +23,12 @@
 - (instancetype)initWithPath:(NSString *)path isDirectory:(BOOL)isDirectory{
     if (self = [super init]){
         [self onInit];
+        if (path == nil || path.length == 0){
+            // Never let a nil/empty path reach +[NSURL fileURLWithPath:],
+            // which throws. Callers that resolve shared-container paths
+            // can hand us nil when the App Group is unavailable.
+            path = [NSTemporaryDirectory() stringByAppendingPathComponent:@"StayFallback"];
+        }
         _path = path;
         _url = [NSURL fileURLWithPath:path];
         _isDirectory = isDirectory;

@@ -13,6 +13,19 @@
 
 @implementation SafariWebExtensionHandler
 
+// Path of the App Group container shared with the app, or nil when the
+// group is not provisioned under the current signing profile (e.g.
+// sideloaded builds). Callers must treat nil as "no shared data" and
+// return their empty result instead of building file paths from nil,
+// which throws. The extension cannot fall back to the app's local
+// folder (separate sandbox), so without the group it simply sees no
+// app-managed scripts/resources.
+static NSString *FCGroupContainerPath(void){
+    return [[[NSFileManager defaultManager]
+             containerURLForSecurityApplicationGroupIdentifier:
+                 @"group.com.aaronaevum.stay"] path];
+}
+
 //https://wiki.greasespot.net/Include_and_exclude_rules
 - (NSRegularExpression *)convert2GlobsRegExp:(NSString *)str{
     NSString *expr = [[[[str stringByReplacingOccurrencesOfString:@"." withString:@"\\."]
@@ -235,9 +248,10 @@
 - (NSArray<NSDictionary *> *)getUserScriptRequireListByUserScript:(NSDictionary *)scrpit  {
     if(scrpit != nil && scrpit[@"requireUrls"] != nil){
         NSArray *array = scrpit[@"requireUrls"];
-        NSString *groupPath = [[[NSFileManager defaultManager]
-                     containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.aaronaevum.stay"] path];
+        NSString *groupPath = FCGroupContainerPath();
+        if (groupPath == nil) {
+            return nil;
+        }
         NSMutableArray *requireList = [[NSMutableArray alloc] init];
         for(int j = 0; j < array.count; j++) {
             NSString *requireUrl = array[j];
@@ -258,9 +272,10 @@
 
 - (NSString *)getResourceByKey:(NSString *)uuid fileName:(NSString *)key   {
   
-    NSString *groupPath = [[[NSFileManager defaultManager]
-                 containerURLForSecurityApplicationGroupIdentifier:
-                     @"group.com.aaronaevum.stay"] path];
+    NSString *groupPath = FCGroupContainerPath();
+    if (groupPath == nil) {
+        return nil;
+    }
 
     NSString *strogeUrl = [NSString stringWithFormat:@"%@/%@/resource/%@",groupPath,uuid,key];
     if(![[NSFileManager defaultManager] fileExistsAtPath:strogeUrl]) {
@@ -277,9 +292,10 @@
 
 - (NSMutableDictionary *)getResourceByUuid:(NSString *)uuid{
 
-    NSString *groupPath = [[[NSFileManager defaultManager]
-                 containerURLForSecurityApplicationGroupIdentifier:
-                     @"group.com.aaronaevum.stay"] path];
+    NSString *groupPath = FCGroupContainerPath();
+    if (groupPath == nil) {
+        return nil;
+    }
 
     NSString *strogeUrl = [NSString stringWithFormat:@"%@/%@/resource/",groupPath,uuid];
     if(![[NSFileManager defaultManager] fileExistsAtPath:strogeUrl]) {

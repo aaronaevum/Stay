@@ -7,6 +7,7 @@
 
 #import "UserscriptUpdateManager.h"
 #import "DataManager.h"
+#import "SharedStorageManager.h"
 #import "SYNetworkUtils.h"
 
 
@@ -17,12 +18,14 @@
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         instance = [[UserscriptUpdateManager alloc] init];
-        NSString *groupPath = [[[NSFileManager defaultManager]
-                     containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.aaronaevum.stay"] path];
+        NSString *groupPath = FCSharedDirectory();
         
         if(![[NSFileManager defaultManager] fileExistsAtPath:groupPath]){
-            [[NSUserDefaults alloc] initWithSuiteName:@"group.com.aaronaevum.stay"];
+            NSUserDefaults *groupDefaults = [[NSUserDefaults alloc] initWithSuiteName:@"group.com.aaronaevum.stay"];
+            if (groupDefaults == nil) {
+                groupDefaults = [NSUserDefaults standardUserDefaults];
+            }
+            (void)groupDefaults;
         }
         
     });
@@ -37,9 +40,7 @@
     }
     for(int i = 0; i < array.count; i++) {
         UserScript *scrpit = array[i];
-        NSString *groupPath = [[[NSFileManager defaultManager]
-                     containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.aaronaevum.stay"] path];
+        NSString *groupPath = FCSharedDirectory();
     
 //        if(scrpit != nil && scrpit.requireUrls != nil){
 //            for(int j = 0; j < scrpit.requireUrls.count; j++) {
@@ -110,9 +111,7 @@
 - (BOOL)saveRequireUrl:(UserScript *)scrpit {
     BOOL downloadSuccess = true;
     if(scrpit != nil && scrpit.requireUrls != nil){
-        NSString *groupPath = [[[NSFileManager defaultManager]
-                     containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.aaronaevum.stay"] path];
+        NSString *groupPath = FCSharedDirectory();
         for(int j = 0; j < scrpit.requireUrls.count; j++) {
             int count = 1 + j;
             NSNotification *notification = [NSNotification notificationWithName:@"startSaveRequire" object:[NSString stringWithFormat:@"%d",count]];
@@ -157,9 +156,7 @@
 
 - (BOOL)saveResourceUrl:(UserScript *)scrpit {
     BOOL downloadSuccess = true;
-    NSString *groupPath = [[[NSFileManager defaultManager]
-                 containerURLForSecurityApplicationGroupIdentifier:
-                     @"group.com.aaronaevum.stay"] path];
+    NSString *groupPath = FCSharedDirectory();
     if(scrpit != nil && scrpit.resourceUrls != nil) {
             NSDictionary *resouseDic = scrpit.resourceUrls;
             NSArray *reouseKey = resouseDic.allKeys;
@@ -206,9 +203,7 @@
 
 - (NSArray *)getUserScriptRequireListByUserScript:(UserScript *)scrpit {
     if(scrpit != nil && scrpit.requireUrls != nil){
-        NSString *groupPath = [[[NSFileManager defaultManager]
-                     containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.aaronaevum.stay"] path];
+        NSString *groupPath = FCSharedDirectory();
         NSMutableArray *requireList = [[NSMutableArray alloc] init];
         for(int j = 0; j < scrpit.requireUrls.count; j++) {
             NSString *requireUrl = scrpit.requireUrls[j];
@@ -229,9 +224,7 @@
 
 - (void)saveIcon:(UserScript *)scrpit {
     if(scrpit != nil && scrpit.icon != nil){
-        NSString *groupPath = [[[NSFileManager defaultManager]
-                     containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.aaronaevum.stay"] path];
+        NSString *groupPath = FCSharedDirectory();
         
        NSString *dirName = [NSString stringWithFormat:@"%@/%@/icon",groupPath,scrpit.uuid];
 
