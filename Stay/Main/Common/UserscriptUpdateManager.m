@@ -19,10 +19,10 @@
         instance = [[UserscriptUpdateManager alloc] init];
         NSString *groupPath = [[[NSFileManager defaultManager]
                      containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.dajiu.stay.pro"] path];
+                         @"group.com.aaronaevum.stay"] path];
         
         if(![[NSFileManager defaultManager] fileExistsAtPath:groupPath]){
-            [[NSUserDefaults alloc] initWithSuiteName:@"group.com.dajiu.stay.pro"];
+            [[NSUserDefaults alloc] initWithSuiteName:@"group.com.aaronaevum.stay"];
         }
         
     });
@@ -39,7 +39,7 @@
         UserScript *scrpit = array[i];
         NSString *groupPath = [[[NSFileManager defaultManager]
                      containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.dajiu.stay.pro"] path];
+                         @"group.com.aaronaevum.stay"] path];
     
 //        if(scrpit != nil && scrpit.requireUrls != nil){
 //            for(int j = 0; j < scrpit.requireUrls.count; j++) {
@@ -112,7 +112,7 @@
     if(scrpit != nil && scrpit.requireUrls != nil){
         NSString *groupPath = [[[NSFileManager defaultManager]
                      containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.dajiu.stay.pro"] path];
+                         @"group.com.aaronaevum.stay"] path];
         for(int j = 0; j < scrpit.requireUrls.count; j++) {
             int count = 1 + j;
             NSNotification *notification = [NSNotification notificationWithName:@"startSaveRequire" object:[NSString stringWithFormat:@"%d",count]];
@@ -159,7 +159,7 @@
     BOOL downloadSuccess = true;
     NSString *groupPath = [[[NSFileManager defaultManager]
                  containerURLForSecurityApplicationGroupIdentifier:
-                     @"group.com.dajiu.stay.pro"] path];
+                     @"group.com.aaronaevum.stay"] path];
     if(scrpit != nil && scrpit.resourceUrls != nil) {
             NSDictionary *resouseDic = scrpit.resourceUrls;
             NSArray *reouseKey = resouseDic.allKeys;
@@ -208,7 +208,7 @@
     if(scrpit != nil && scrpit.requireUrls != nil){
         NSString *groupPath = [[[NSFileManager defaultManager]
                      containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.dajiu.stay.pro"] path];
+                         @"group.com.aaronaevum.stay"] path];
         NSMutableArray *requireList = [[NSMutableArray alloc] init];
         for(int j = 0; j < scrpit.requireUrls.count; j++) {
             NSString *requireUrl = scrpit.requireUrls[j];
@@ -231,7 +231,7 @@
     if(scrpit != nil && scrpit.icon != nil){
         NSString *groupPath = [[[NSFileManager defaultManager]
                      containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.dajiu.stay.pro"] path];
+                         @"group.com.aaronaevum.stay"] path];
         
        NSString *dirName = [NSString stringWithFormat:@"%@/%@/icon",groupPath,scrpit.uuid];
 

@@ -188,7 +188,7 @@
 
 //检测评分
 - (void)checkShowTips{
-    NSUserDefaults *groupUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:@"group.com.dajiu.stay.pro"];
+    NSUserDefaults *groupUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:@"group.com.aaronaevum.stay"];
     if([groupUserDefaults objectForKey:@"tips"] != NULL){
         int count = [[groupUserDefaults objectForKey:@"tips"] intValue];
         if(count == 10) {
@@ -324,7 +324,7 @@
     
     
     
-//    NSUserDefaults *groupUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:@"group.com.dajiu.stay.pro"];
+//    NSUserDefaults *groupUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:@"group.com.aaronaevum.stay"];
 //    NSMutableArray *array =  [[NSMutableArray alloc] init];
 //    for(int i = 0; i < self.datas.count; i++) {
 //        UserScript *scrpit = self.datas[i];

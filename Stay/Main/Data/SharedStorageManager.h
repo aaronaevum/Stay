@@ -15,7 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 static inline NSString * _Nonnull FCSharedDirectory(void){
     return [[[NSFileManager defaultManager]
              containerURLForSecurityApplicationGroupIdentifier:
-                 @"group.com.dajiu.stay.pro"] path];
+                 @"group.com.aaronaevum.stay"] path];
 }
 
 static inline NSString * _Nonnull FCDataDirectory(void){

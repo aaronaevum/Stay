@@ -237,7 +237,7 @@
         NSArray *array = scrpit[@"requireUrls"];
         NSString *groupPath = [[[NSFileManager defaultManager]
                      containerURLForSecurityApplicationGroupIdentifier:
-                         @"group.com.dajiu.stay.pro"] path];
+                         @"group.com.aaronaevum.stay"] path];
         NSMutableArray *requireList = [[NSMutableArray alloc] init];
         for(int j = 0; j < array.count; j++) {
             NSString *requireUrl = array[j];
@@ -260,7 +260,7 @@
   
     NSString *groupPath = [[[NSFileManager defaultManager]
                  containerURLForSecurityApplicationGroupIdentifier:
-                     @"group.com.dajiu.stay.pro"] path];
+                     @"group.com.aaronaevum.stay"] path];
 
     NSString *strogeUrl = [NSString stringWithFormat:@"%@/%@/resource/%@",groupPath,uuid,key];
     if(![[NSFileManager defaultManager] fileExistsAtPath:strogeUrl]) {
@@ -279,7 +279,7 @@
 
     NSString *groupPath = [[[NSFileManager defaultManager]
                  containerURLForSecurityApplicationGroupIdentifier:
-                     @"group.com.dajiu.stay.pro"] path];
+                     @"group.com.aaronaevum.stay"] path];
 
     NSString *strogeUrl = [NSString stringWithFormat:@"%@/%@/resource/",groupPath,uuid];
     if(![[NSFileManager defaultManager] fileExistsAtPath:strogeUrl]) {

@@ -309,7 +309,7 @@
 */
 
 - (void)initScrpitContent{
-//    NSUserDefaults *groupUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:@"group.com.dajiu.stay.pro"];
+//    NSUserDefaults *groupUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:@"group.com.aaronaevum.stay"];
 //    NSMutableArray *array =  [[NSMutableArray alloc] init];
 //    NSArray *datas =  [[DataManager shareManager] findScript:1];
 //    if(datas != NULL && datas.count > 0) {
